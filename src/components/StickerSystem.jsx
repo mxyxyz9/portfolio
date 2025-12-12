@@ -16,12 +16,58 @@ const Clown = () => (
     </svg>
 );
 
+const CoolS = () => (
+    <svg viewBox="0 0 100 160" className="w-16 h-28 text-white drop-shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+        <path d="M20 20 L50 0 L80 20 M20 20 L20 60 M50 0 L50 40 M80 20 L80 60 M20 60 L50 80 L80 60 M20 60 L50 40 M50 80 L50 120 M80 60 L80 100 M20 100 L20 140 M50 120 L20 140 L50 160 L80 140 L80 100 M50 160 L50 120"
+            stroke="white" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+);
+
+const GradeA = () => (
+    <svg viewBox="0 0 100 100" className="w-24 h-24 rotate-[-15deg] drop-shadow-sm mix-blend-multiply">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#ef4444" strokeWidth="4" strokeDasharray="80 30" transform="rotate(20 50 50)" />
+        <text x="50" y="65" textAnchor="middle" fontFamily="'Comic Sans MS', cursive" fontWeight="bold" fontSize="60" fill="#ef4444">A+</text>
+        <rect x="0" y="0" width="100" height="100" fill="transparent" />
+    </svg>
+);
+
+const CodeBug = () => (
+    <svg viewBox="0 0 100 100" className="w-20 h-20 text-green-500 drop-shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+        <path d="M30 40 L20 30 M70 40 L80 30 M30 50 L15 50 M70 50 L85 50 M30 60 L20 70 M70 60 L80 70" stroke="currentColor" strokeWidth="4" />
+        <rect x="35" y="30" width="30" height="40" rx="5" fill="black" stroke="currentColor" strokeWidth="2" />
+        <path d="M35 30 Q50 15 65 30" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="42" cy="40" r="3" fill="red" />
+        <circle cx="58" cy="40" r="3" fill="red" />
+    </svg>
+);
+
+const DevBadge = () => (
+    <svg viewBox="0 0 120 40" className="w-32 h-12 bg-black text-white p-1 drop-shadow-[2px_2px_0px_rgba(255,255,255,1)]">
+        <rect x="2" y="2" width="116" height="36" fill="none" stroke="white" strokeWidth="2" />
+        <text x="60" y="25" textAnchor="middle" fontFamily="monospace" fontSize="14" fontWeight="bold" fill="white">
+            {'<DEVELOPER />'}
+        </text>
+    </svg>
+);
+
 const Stonks = () => (
-    <svg viewBox="0 0 100 60" className="w-32 h-20 drop-shadow-[2px_2px_0px_rgba(0,0,0,1)] overflow-visible">
-        <path d="M10 50 L30 40 L45 45 L70 20 L90 10" stroke="#ccff00" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M85 10 L90 10 L90 20" stroke="#ccff00" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="0" y="0" width="100" height="60" fill="none" stroke="black" strokeWidth="2" strokeDasharray="4 4" opacity="0.5" />
-        <text x="5" y="55" fontFamily="Arial" fontWeight="900" fontSize="12" fill="white">STONKS</text>
+    <svg viewBox="0 0 120 80" className="w-36 h-24 drop-shadow-[2px_2px_0px_rgba(0,0,0,1)] overflow-visible">
+        {/* Grid */}
+        <path d="M10 10 L10 70 L110 70" stroke="white" strokeWidth="2" fill="none" />
+        <path d="M10 50 L110 50 M10 30 L110 30" stroke="white" strokeWidth="0.5" strokeDasharray="2 2" opacity="0.5" />
+
+        {/* Graph Line - More aggressive */}
+        <path d="M10 60 L30 50 L40 55 L60 30 L75 35 L110 5"
+            stroke="#00ff00" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round"
+            className="drop-shadow-[0_0_5px_#00ff00]" />
+
+        {/* Arrow Head */}
+        <path d="M100 5 L110 5 L110 15" stroke="#00ff00" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+
+        {/* Text */}
+        <text x="60" y="70" fontFamily="Arial" fontWeight="900" fontSize="12" fill="white" transform="rotate(-5 60 40)">
+            TO THE MOON 🚀
+        </text>
     </svg>
 );
 
@@ -64,7 +110,7 @@ const RealityError = () => (
     </svg>
 );
 
-const stickersList = [Clown, Stonks, XPError, Skull, RealityError];
+const stickersList = [Clown, Stonks, XPError, Skull, RealityError, CoolS, GradeA, CodeBug, DevBadge];
 
 const StickerSystem = () => {
     const [stickers, setStickers] = useState([]);
