@@ -36,7 +36,7 @@ const projects = [
         title: 'ENTROPY',
         category: 'EXP',
         desc: 'Chaos theory visualizer.',
-        video: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDUwYnN5cnp5eGhhb2x5b3h5eGhhb2x5b3h5eGhhb2x5b3h5ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKsAds5e7s17pDy/giphy.gif',
+        video: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDUwYnN5cnp5eGhhb2x5b3h5eGhhb2x5b3h5ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKsAds5e7s17pDy/giphy.gif',
     },
 ];
 
@@ -44,17 +44,35 @@ const WorkDesktop = () => {
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({ target: containerRef });
 
-    // Create velocity skew effect
+    // Physics Engine
     const scrollVelocity = useVelocity(scrollYProgress);
+
+    // Velocity Skew (Existing)
     const skewX = useSpring(useTransform(scrollVelocity, [0, 1], [0, 50]), {
         mass: 0.1,
         stiffness: 200,
         damping: 20
     });
+
+    // Velocity Scale (Existing)
     const scale = useSpring(useTransform(scrollVelocity, [0, 0.5], [1, 0.9]), {
         mass: 0.1,
         stiffness: 200,
         damping: 20
+    });
+
+    // New: Sway Physics (Pendulum effect)
+    // Map velocity to rotation. Positive velocity -> rotate back.
+    const swayRotate = useSpring(useTransform(scrollVelocity, [-1, 1], [15, -15]), {
+        mass: 0.5,
+        stiffness: 100,
+        damping: 30
+    });
+
+    // New: Tape Flutter (High frequency vibration on high velocity)
+    const tapeFlutter = useSpring(useTransform(scrollVelocity, [-1, 0, 1], [5, 0, 5]), {
+        stiffness: 500,
+        damping: 10
     });
 
     const x = useTransform(scrollYProgress, [0, 1], ["0%", "-85%"]);
@@ -77,7 +95,14 @@ const WorkDesktop = () => {
                     </div>
 
                     {projects.map((p) => (
-                        <DraggableCard key={p.id} project={p} skewX={skewX} scale={scale} />
+                        <DraggableCard
+                            key={p.id}
+                            project={p}
+                            skewX={skewX}
+                            scale={scale}
+                            swayRotate={swayRotate}
+                            tapeFlutter={tapeFlutter}
+                        />
                     ))}
 
                     {/* Outro */}
