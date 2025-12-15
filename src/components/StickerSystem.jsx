@@ -3,19 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 // --- MEME STICKER ASSETS ---
 
-const Clown = () => (
-    <svg viewBox="0 0 100 100" className="w-24 h-24 drop-shadow-[2px_2px_0px_rgba(0,0,0,1)]">
-        <circle cx="50" cy="50" r="45" fill="#fca5a5" stroke="black" strokeWidth="3" />
-        <circle cx="35" cy="40" r="5" fill="black" />
-        <circle cx="65" cy="40" r="5" fill="black" />
-        <circle cx="50" cy="50" r="10" fill="red" stroke="black" strokeWidth="2" />
-        <path d="M30 70 Q50 90 70 70" stroke="black" strokeWidth="3" fill="none" />
-        {/* Hair */}
-        <path d="M10 50 Q5 30 20 20 Q30 30 25 40" fill="red" stroke="black" strokeWidth="2" />
-        <path d="M90 50 Q95 30 80 20 Q70 30 75 40" fill="red" stroke="black" strokeWidth="2" />
-    </svg>
-);
-
 const CoolS = () => (
     <svg viewBox="0 0 100 160" className="w-16 h-28 text-white drop-shadow-[2px_2px_0px_rgba(0,0,0,1)]">
         <path d="M20 20 L50 0 L80 20 M20 20 L20 60 M50 0 L50 40 M80 20 L80 60 M20 60 L50 80 L80 60 M20 60 L50 40 M50 80 L50 120 M80 60 L80 100 M20 100 L20 140 M50 120 L20 140 L50 160 L80 140 L80 100 M50 160 L50 120"
@@ -110,7 +97,7 @@ const RealityError = () => (
     </svg>
 );
 
-const stickersList = [Clown, Stonks, XPError, Skull, RealityError, CoolS, GradeA, CodeBug, DevBadge];
+const stickersList = [Stonks, XPError, Skull, RealityError, CoolS, GradeA, CodeBug, DevBadge];
 
 const StickerSystem = () => {
     const [stickers, setStickers] = useState([]);
