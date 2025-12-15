@@ -1,35 +1,5 @@
 import { motion } from 'framer-motion';
-
-const projects = [
-    {
-        id: 1,
-        title: 'NEON GENESIS',
-        category: 'WEBSITE',
-        desc: 'A retro-futuristic landing page with high-octane animations.',
-        link: '#',
-    },
-    {
-        id: 2,
-        title: 'ACID TRIP',
-        category: 'APP DESIGN',
-        desc: 'Mobile UI kit featuring bold colors and unconventional layouts.',
-        link: '#',
-    },
-    {
-        id: 3,
-        title: 'BRUTALIST BLOG',
-        category: 'DEV',
-        desc: 'Minimalist blog engine built with Next.js and sadness.',
-        link: '#',
-    },
-    {
-        id: 4,
-        title: 'CYBER PUNK',
-        category: '3D ART',
-        desc: 'Interactive Three.js experience exploring a dystopian city.',
-        link: '#',
-    },
-];
+import { projects } from '../data/projects';
 
 const Projects = () => {
     return (
@@ -78,6 +48,17 @@ const Projects = () => {
                         </div>
                     </motion.a>
                 ))}
+            </div>
+
+            <div className="mt-20 flex justify-center">
+                <a
+                    href="https://github.com/mxyxyz9"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xl md:text-2xl font-black uppercase border-b-4 border-fg hover:text-accent hover:border-accent transition-colors pb-1"
+                >
+                    View All Projects &rarr;
+                </a>
             </div>
         </section>
     );

@@ -1,44 +1,7 @@
 import { useRef } from 'react';
 import DraggableCard from './DraggableCard';
 import { motion, useScroll, useTransform, useSpring, useVelocity } from 'framer-motion';
-
-const projects = [
-    {
-        id: 1,
-        title: 'NEON GENESIS',
-        category: 'WEBSITE',
-        desc: 'Retro-futuristic landing page.',
-        video: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDUwYnN5cnp5eGhhb2x5b3h5eGhhb2x5b3h5eGhhb2x5b3h5ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKsAds5e7s17pDy/giphy.gif',
-    },
-    {
-        id: 2,
-        title: 'ACID TRIP',
-        category: 'APP DESIGN',
-        desc: 'Bold colors. No mercy.',
-        video: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDUwYnN5cnp5eGhhb2x5b3h5eGhhb2x5b3h5eGhhb2x5b3h5ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlHfrWcnMYq8uY8/giphy.gif',
-    },
-    {
-        id: 3,
-        title: 'BRUTALIST',
-        category: 'DEV',
-        desc: 'Raw HTML/CSS engine.',
-        video: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDUwYnN5cnp5eGhhb2x5b3h5eGhhb2x5b3h5eGhhb2x5b3h5ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o6Zt481isNVuQI1l6/giphy.gif',
-    },
-    {
-        id: 4,
-        title: 'CYBER PUNK',
-        category: '3D ART',
-        desc: 'Dystopian city walk.',
-        video: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDUwYnN5cnp5eGhhb2x5b3h5eGhhb2x5b3h5eGhhb2x5b3h5ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l2JdZ5s8w5q3b3f5O/giphy.gif',
-    },
-    {
-        id: 5,
-        title: 'ENTROPY',
-        category: 'EXP',
-        desc: 'Chaos theory visualizer.',
-        video: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDUwYnN5cnp5eGhhb2x5b3h5eGhhb2x5b3h5ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKsAds5e7s17pDy/giphy.gif',
-    },
-];
+import { projects } from '../data/projects';
 
 const WorkDesktop = () => {
     const containerRef = useRef(null);
@@ -106,10 +69,18 @@ const WorkDesktop = () => {
                     ))}
 
                     {/* Outro */}
-                    <div className="min-w-[50vw] flex items-center justify-center">
+                    <div className="min-w-[50vw] flex flex-col items-center justify-center gap-8">
                         <h2 className="text-[8vw] font-black stroke-text text-transparent" style={{ WebkitTextStroke: '2px var(--bg)' }}>
                             FIN.
                         </h2>
+                        <a
+                            href="https://github.com/mxyxyz9"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-4xl font-black uppercase border-b-4 border-bg hover:text-bg hover:bg-fg transition-colors pb-2 text-bg mix-blend-difference"
+                        >
+                            View All Projects &rarr;
+                        </a>
                     </div>
                 </motion.div>
             </div>
