@@ -1,0 +1,11 @@
+/* The way out, worked out once and then just played, the way an F1 car really leaves its garage. The rears light up and it rolls straight out; the front wheels turn in to the right and the back follows; then the rears let go and slide wide while the front wheels go to opposite lock; it hooks up, straightens and is gone down the pit lane. Everything follows from where the back axle goes, so the car never steps the wrong way first.
+   x is left and right (less than 0 is to the right as you look out), y runs from the garage to the pit wall, yaw 0 faces the wall. */
+const S = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, DT = 1 / 240, AXLE = 1.7, BASE = 3.397, HOLD = .6, FROM = 2.3, ARC = 12.4, OVER = .32, SLIDE = .64;
+export const makeExit = () => {
+  const path = []; let x = 0, y = 1.697, s = 0, v = 0, last = null; for (let t = 0; t < 10; t += DT) {
+    v = t < HOLD ? .25 * S(0, .3, t) : v + (v < 6.2 && s < 9 ? 7.5 * (1 - S(4.6, 6.2, v)) : 0) * DT + (1.2 * S(8, 11, s) + 14 * S(FROM + ARC - 2.6, FROM + ARC + 4, s)) * DT; s += v * DT;
+    const u = (s - FROM) / ARC, turn = Math.PI / 2 * S(-.04, .86, u) + OVER * S(.22, .62, u) * (1 - S(.66, 1.06, u)), slide = SLIDE * S(.10, .56, u) * (1 - S(.60, 1.04, u)), yaw = -turn, way = -(turn - slide); x += Math.sin(way) * v * DT; y -= Math.cos(way) * v * DT;
+    const fx = x + Math.sin(yaw) * BASE, fy = y - Math.cos(yaw) * BASE, front = last && v > .4 ? Math.atan2(fx - last.fx, last.fy - fy) - yaw : 0, rate = last ? (yaw - last.yaw) / DT : 0; last = { fx, fy, yaw };
+    path.push({ t, s, x: x + Math.sin(yaw) * AXLE, y: y - Math.cos(yaw) * AXLE, yaw, v, slip: Math.min(1, t / .12) * (1 - S(FROM + ARC + 1, FROM + ARC + 9, s)), steer: Math.max(-.5, Math.min(.5, front)), roll: Math.max(-.018, Math.min(.018, rate * -.009)), squat: -.004 * S(0, .2, t) - .006 * S(HOLD, HOLD + .3, t) * (1 - S(HOLD + .6, HOLD + 1.6, t)) }); if (x < -62) break; }
+  const at = (t) => path[Math.min(path.length - 1, Math.max(0, Math.round(t / DT)))], wheel = (p, side, by = 1.697) => [p.x + Math.cos(p.yaw) * side * .78 - Math.sin(p.yaw) * by, p.y + Math.sin(p.yaw) * side * .78 + Math.cos(p.yaw) * by]; return { path, at, wheel, hold: HOLD, end: path[path.length - 1].t };
+};

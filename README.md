@@ -1,16 +1,24 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio: an endless wall of glass tiles you can drag around. Live at **[rushilpala.vercel.app](https://rushilpala.vercel.app)**.
 
-Currently, two official plugins are available:
+![The glass wall](public/share.jpg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What's inside
 
-## React Compiler
+- **The wall.** Every tile opens something: a project, a job, or something about me.
+- **Projects.** Tabs IDE, ThrottleClan, Lumora, Cutroom, Vignan Task Planner and Prompt Enhancer. Each one has its own place and its own story.
+- **Work.** nDMatrix is an exam booklet you get to mark. Mira Labs AI is a cockpit with a copilot.
+- **Off duty.** A 3D showroom, a race start with five red lights, and full laps of Spa and Austin.
+- **Got an idea?** A pit garage with my address on the shutter.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+`npm run build` puts the finished site in `dist`.
+
+Built with [three.js](https://threejs.org), [GSAP](https://gsap.com) and [Vite](https://vite.dev), and no framework. The 3D models, tracks and maps are credited in [CREDITS.md](CREDITS.md).

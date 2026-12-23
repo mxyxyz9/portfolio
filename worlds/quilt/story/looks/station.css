@@ -1,0 +1,3 @@
+.cs-station{margin:0 calc(var(--pad)*-1)}.st-view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:#d9d6da;touch-action:pan-y;-webkit-user-select:none;user-select:none}.st-view>canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .6s}.on .st-view>canvas{opacity:1}
+.st-wait{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-weight:800;font-size:clamp(60px,15vw,280px);letter-spacing:-.068em;color:#0d0d0c;opacity:.12;transition:opacity .4s}.on .st-wait{opacity:0}
+.st-hit{position:absolute;visibility:hidden;padding:0;border:0;background:none;border-radius:10px;cursor:pointer}.st-hit:focus-visible{outline:5px solid #ff4a26;outline-offset:4px}
