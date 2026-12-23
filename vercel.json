@@ -6,7 +6,17 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/Pala-Rushil-Resume.pdf",
+      "destination": "/Rushil-Pala-resume.pdf",
+      "permanent": false
+    },
+    {
       "source": "/:n(\\d+)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/:n(\\d+)/:rest*",
       "destination": "/",
       "permanent": false
     }
