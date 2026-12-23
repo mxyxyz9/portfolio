@@ -4,7 +4,22 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:n(\\d+)",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "headers": [
-    { "source": "/(about|garage|pit|quilt|race|ride|story|villa|work)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
+    {
+      "source": "/(about|garage|pit|quilt|race|ride|story|villa|work)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }

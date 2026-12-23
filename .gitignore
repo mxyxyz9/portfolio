@@ -3,5 +3,6 @@ dist
 .DS_Store
 .claude
 .vercel
+.env*
 # the Blender files and original downloads behind the 3D models: big, and the site does not need them
 livery
