@@ -16,7 +16,7 @@ export const TILES = [
   { img: 'houses', at: [4, 3, 2, 2], col: '#ff9ebb', name: 'Mira Labs AI', go: 'mira' },
   { img: 'cards', at: [6, 3, 1, 1], col: '#7fe3c6', name: 'Lumora', go: 'lumora' },
   { face: 2, at: [0, 4, 1, 1], col: '#4fd6ff', name: 'About me', go: 'about' },
-  { img: 'showroom', at: [1, 4, 2, 2], col: '#ff6a3a', name: 'Off duty', chip: 'Off duty: play a race', go: 'garage' },
+  { img: 'offduty', at: [1, 4, 2, 2], col: '#ff6a3a', name: 'Off duty', chip: 'Off duty: play a race', go: 'garage' },
   { img: 'windows', at: [6, 4, 2, 1], col: '#8f86ff', name: 'All work', go: 'work' },
   { img: 'cap', at: [0, 5, 1, 1], col: '#2438ff', name: 'College', go: 'about', to: 'cap' },
   { img: 'discs', at: [3, 5, 1, 1], col: '#ff4a1c', name: 'Back end', go: 'about', to: 'keys' },

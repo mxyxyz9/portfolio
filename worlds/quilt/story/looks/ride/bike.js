@@ -1,6 +1,6 @@
 /* The bike and the man on it, by daylight or by none, without the showroom around them. */
 import * as THREE from 'three'; import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { CARS } from '../../../stage.js'; import { bringRider, dayRider, FULL } from '../../../rider.js';
+import { CARS } from '../../../grandprix/cars.js'; import { bringRider, dayRider, FULL } from '../../../rider.js';
 const SHADE = 'float ao_ = clamp(vAo * 1.06, 0., 1.); reflectedLight.indirectDiffuse *= ao_; reflectedLight.indirectSpecular *= mix(.22, 1., ao_); reflectedLight.directDiffuse *= mix(.62, 1., ao_); reflectedLight.directSpecular *= mix(.35, 1., ao_);\n#ifdef USE_CLEARCOAT\n clearcoatSpecularIndirect *= mix(.30, 1., ao_);\n#endif';
 export const bringBikes = async ({ lite, more = [] }) => {
   const C = CARS.gp, W = C.wheels, HD = C.head, fork = new THREE.Vector3(...C.fork).normalize(), loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder); const texs = new THREE.TextureLoader(), white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true;

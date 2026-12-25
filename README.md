@@ -9,7 +9,7 @@ My portfolio: an endless wall of glass tiles you can drag around. Live at **[rus
 - **The wall.** Every tile opens something: a project, a job, or something about me.
 - **Projects.** Tabs IDE, ThrottleClan, Lumora, Cutroom, Vignan Task Planner and Prompt Enhancer. Each one has its own place and its own story.
 - **Work.** nDMatrix is an exam booklet you get to mark. Mira Labs AI is a cockpit with a copilot.
-- **Off duty.** A 3D showroom, a race start with five red lights, and full laps of Spa and Austin.
+- **Off duty.** A race that is already running when you open it. Switch between F1, WEC and MotoGP, take over a car halfway, or start from the grid at Spa or Austin.
 - **Got an idea?** A pit garage with my address on the shutter.
 
 ## Run it
