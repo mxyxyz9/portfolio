@@ -5,8 +5,8 @@ export const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18
 export const pic = (n) => `/story/s/${n}.webp`, tall = (n) => n[0] === 'r', focus = (n) => ({ 'e-ask': .62, 'e-full': .62, 'e-dark': .62, 'e-rtl': .62, 'e-popup': .5, 'p-create': .5, 'p-received': .8, 'p-code': .5, 'l-card': 1, 'l-voice': 1, 'l-sync': .5, 'l-board': .35, 'p-mail': .15 })[n] ?? 0; /* what to keep in view when a phone crops the sides */
 export const links = (c) => c.links.map(([l, h]) => `<a class="btn" href="${h}" target="_blank" rel="noopener"><span>${l}</span>${arrow}</a>`).join('');
 /* where you go next: the first project you haven't been through on this visit, and once you have seen them all, All work */
-const ALL = { title: 'All work', bg: '#dfe4e6', ink: '#0d0d0c', img: 'windows' }, trail = []; let on = false;
-export const walk = (k) => { if (!on) trail.length = 0; on = false; trail.push(k); }, carry = () => { on = true; };
+const ALL = { title: 'All work', bg: '#dfe4e6', ink: '#0d0d0c', img: 'windows' }, trail = []; let on = false; export let came = false;
+export const walk = (k) => { if (!on) trail.length = 0; came = on; on = false; trail.push(k); }, carry = () => { on = true; };
 /* the two jobs lead to each other, then back to About me */ const JOB = { mira: 'ndmatrix', ndmatrix: 'about' }, ABOUT = { title: 'About me', bg: '#e7eef0', ink: '#101112' };
 export const after = (k) => { if (JOB[k]) return { k: JOB[k], ...(CASES[JOB[k]] || ABOUT) }; let n = k; for (let i = 0; i < KEYS.length; i++) { n = KEYS[(KEYS.indexOf(n) + 1) % KEYS.length]; if (n !== k && !trail.includes(n)) return { k: n, ...CASES[n] }; } return { k: 'work', ...ALL }; };
 export const next = (k) => { const n = after(k); return `<button class="next" data-go="${n.k}" style="--c:${n.bg};--i:${n.ink}"><span>Next</span><b>${n.title}</b></button>`; };

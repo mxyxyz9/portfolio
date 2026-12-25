@@ -1,5 +1,5 @@
 /* Off duty: a race that is always on. Watch it, change class like you change channel, or press one button and drive the car you are watching. */
-import gsap from 'gsap'; import './garage.css'; import { jelly } from './jelly.js'; import { OUTLINE } from './grandprix/outline.js';
+import gsap from 'gsap'; import './garage.css'; import { jelly } from './jelly.js'; import { OUTLINE } from './grandprix/outline.js'; import { LOOK } from './load/look.js'; import { loader, markup as loading } from './load/index.js';
 
 const CARS = [
   { id: 'f1', name: 'F1', title: 'I\'m a motorsport guy.', text: 'F1, WEC and MotoGP are what I watch, so in here there\'s always a race on. Finance comes second.', go: 'Race it', col: '#e3170a', ink: '#fff' },
@@ -15,6 +15,8 @@ const CREDITS = [
 const TRACKS = [['spa', 'Spa', 'Belgium, 7.0 km'], ['cota', 'Austin', 'Texas, 5.5 km']], GAME = 'https://race-to-reaction.vercel.app';
 const cc = '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>', touch = matchMedia('(pointer:coarse)').matches;
 
+/* the colour the page opens in */
+export const tone = (id) => (LOOK[id] && CARS.some((c) => c.id === id) ? LOOK[id] : LOOK[CARS[0].id])[0];
 export const markup = () => `<div class="garage">
   <div class="g-tv"><canvas aria-label="A live race. ${touch ? 'Tap' : 'Click'} for another camera."></canvas>${CARS.map((c) => `<img class="g-still" data-still="${c.id}" alt="" decoding="async">`).join('')}</div>
   <div class="g-top"><nav class="g-cars" aria-label="What's on">${CARS.map((c, i) => `<button data-car="${i}">${c.name}</button>`).join('')}</nav><p class="g-live"><i></i>Live from <b>Spa</b></p></div>
@@ -39,6 +41,8 @@ export const mount = (root, { calm = false, aim = null } = {}) => {
 
   const words = (i, quick) => { const h = $('.g-say h2'), p = $('.g-say p'), put = () => { unplay?.(); unplay = null; delete h.dataset.j; h.removeAttribute('aria-label'); h.innerHTML = CARS[i].title.split(' ').map((w) => `<span><i>${w}</i></span>`).join(' '); p.textContent = CARS[i].text; $('.g-go b').textContent = CARS[i].go; }, play = () => { h.querySelectorAll('span').forEach((s) => { s.style.overflow = 'visible'; }); unplay = jelly([h], { calm }); };
     if (calm) return put(); const T = gsap.timeline(); if (!quick) T.to([h, p], { opacity: 0, y: -12, duration: .2, ease: 'power2.in' }); T.add(put).add(() => { gsap.set([h, p], { opacity: 1, y: 0 }); gsap.from(h.querySelectorAll('i'), { yPercent: 112, duration: .8, ease: 'expo.out', stagger: .05, onComplete: play }); gsap.from(p, { y: 24, opacity: 0, duration: .7, ease: 'expo.out', delay: .1 }); }, quick ? 0 : '+=.12'); };
+  /* the name of what is coming, filling up while it loads. files: which list to follow */
+  let ld = null; const fill = (name, k, files, floor) => { ld?.stop(); box.insertAdjacentHTML('beforeend', loading(name, k)); return ld = loader(box.lastElementChild, { files, calm, floor }); };
   const mark = () => $$('[data-car]').forEach((b) => (+b.dataset.car === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
   const tip = () => $('.g-tip').classList.toggle('on', live && !told && !mode);
 
@@ -50,9 +54,13 @@ export const mount = (root, { calm = false, aim = null } = {}) => {
     gsap.fromTo(set.firstElementChild, { xPercent: -24 }, { xPercent: 0, duration: .55, ease: 'expo.out', delay: .12 }); await gsap.fromTo(b, { xPercent: -112 }, { xPercent: 0, duration: .27, ease: 'power2.inOut', stagger: .045 }).then(); if (!alive) return; mid(); await frames(2); await nap(word ? 210 : 40); if (!alive) return;
     await gsap.timeline().to(set.firstElementChild, { xPercent: 26, duration: .34, ease: 'power2.in' }, 0).to([...b].reverse(), { xPercent: 112, duration: .36, ease: 'power2.inOut', stagger: .05 }, 0).then(); w.classList.remove('on'); };
 
-  /* change class. If it isn't ready yet, its picture stands in and the race takes over when it is */
-  const tune = () => { const id = CARS[at].id; if (!show || !live) return still(id); if (show.cut(id)) return still(null); still(id); show.bring(id).up.then(() => { if (alive && CARS[at].id === id && live && !mode && show.cut(id)) still(null); }).catch(() => {}); };
-  const car = (i) => { if (i === at || mode) return; at = i; const n = ++moved; mark(); words(i); $$('[data-still]').forEach((e) => { if (!e.src) e.src = src(e.dataset.still); }); wipe(() => { if (n === moved || !live) tune(); }, { word: CARS[i].name, col: CARS[i].col, ink: CARS[i].ink }); };
+  /* change class: the blades bring its colour across, its name fills, goes soft, and the race comes into focus */
+  const tune = async (i, n) => { const id = CARS[i].id, w = $('.g-wipe'), b = w.children, off = () => !alive || n !== moved;
+    if (!calm) { gsap.killTweensOf([...b]); w.style.setProperty('--c', LOOK[id][0]); b[2].firstElementChild.textContent = ''; w.classList.add('on'); await gsap.fromTo(b, { xPercent: -112 }, { xPercent: 0, duration: .3, ease: 'power2.inOut', stagger: .05 }).then(); if (off()) return; }
+    const have = show.has(id), l = fill(CARS[i].name, id, id, have ? 620 : 1000); await frames(2); w.classList.remove('on'); $('.g-say').style.visibility = 'hidden';
+    try { if (!show.cut(id)) { l.step(.4); await show.bring(id).up; if (off()) return; if (!show.cut(id)) throw new Error('class'); } still(null); await frames(3); } catch (e) { console.error(e); if (off()) return; still(id); } if (off()) return;
+    await l.done(() => { $('.g-say').style.visibility = ''; words(i, true); }, $('canvas')); };
+  const car = (i) => { if (i === at || mode) return; at = i; const n = ++moved; mark(); if (show && live) return void tune(i, n); words(i); wipe(() => still(CARS[at].id), { word: CARS[i].name, col: CARS[i].col, ink: CARS[i].ink }); };
 
   const deep = (d) => { shell?.classList.toggle('deep', d); box.classList.toggle('racing', d); };
   const mood = (m) => { mode = m; $('.g-setup').hidden = m !== 'setup'; box.dataset.mode = m; tip(); if (m === 'setup') $(`[data-place=${where}]`).focus({ preventScroll: true }); if (m === 'gp') { const r = $('.g-race'); r.tabIndex = -1; r.focus({ preventScroll: true }); /* not the close button, or Space would leave the race */ } };
@@ -63,7 +71,7 @@ export const mount = (root, { calm = false, aim = null } = {}) => {
   const setup = () => { if (mode === 'setup') return; if (!mode && !ready()) { want = setup; $('.g-go').classList.add('wait'); return; } want = null; $('.g-go').classList.remove('wait'); told = true; deep(true); mood('setup'); early(); };
   const early = () => { if (where !== show?.place) import('./grandprix/play.js').then((m) => m.fetchTrack(where)).catch(() => {}); };
   const place = (id) => { where = id; $$('[data-place]').forEach((b) => b.setAttribute('aria-checked', b.dataset.place === id)); early(); };
-  const play = async (laps) => { if (mode !== 'setup') return; mood('gp'); try { await show.race(where, laps); } catch (e) { console.error(e); home(); } };
+  const play = async (laps) => { if (mode !== 'setup') return; mood('gp'); const far = where !== show.place, l = far && fill(TRACKS.find(([q]) => q === where)[1], CARS[at].id, where, 1000); try { await show.race(where, laps, l && (() => new Promise((ok) => l.done(ok, $('canvas'))))); } catch (e) { console.error(e); ld?.stop(); home(); } };
   const home = () => { if (!mode) return; const was = mode; mood(''); deep(false); $('.g-live b').textContent = TRACKS.find(([k]) => k === show?.place)?.[1] || 'Spa'; if (was === 'gp') wipe(() => show?.back(), { word: '', col: CARS[at].col }); $('.g-go').focus({ preventScroll: true }); };
   const hear = (what) => { if (what === 'camera') { told = true; tip(); } if (what === 'leave') home(); if (what === 'setup') { wipe(() => { show?.back(); mood('setup'); }, { col: CARS[at].col }); } };
 
@@ -76,15 +84,15 @@ export const mount = (root, { calm = false, aim = null } = {}) => {
 
   /* ---- switching the television on. The five lamps on the button are how far along it is ---- */
   const lamps = (n) => $$('.g-lamps i').forEach((e, i) => e.classList.toggle('lit', i < n));
-  const boot = async () => { live = false; lamps(0); $('.g-go').classList.add('warm'); still(CARS[at].id); const cv = $('canvas');
-    try { const { createShow } = await import('./grandprix/play.js'); if (!alive) return; const first = CARS[at].id, mine = show = createShow({ cv, box, panel: $('.g-race'), calm, onMode: hear, onStep: (n) => alive && lamps(n), onLost: lost }); if (import.meta.env.DEV) window.__g = { get show() { return show; }, car, go, setup, play, place, home, wipe, get mode() { return mode; }, get live() { return live; } };
-      await mine.open(first); if (!alive || show !== mine) return; live = true; await nap(calm ? 0 : 260); if (!alive || show !== mine) return; lamps(0); $('.g-go').classList.remove('warm'); if (CARS[at].id === first) { if (calm) still(null); else await wipe(() => still(null), { col: CARS[at].col }); } else tune(); if (!alive || show !== mine) return; tip(); if (want) { const w = want; (async () => { for (let i = 0; i < 120 && alive && !ready(); i++) await nap(100); if (alive && want === w) w(); })(); }
+  const boot = async () => { live = false; lamps(0); $('.g-go').classList.add('warm'); const first = CARS[at].id, l = fill(CARS[at].name, first, first, 1000), cv = $('canvas');
+    try { const { createShow } = await import('./grandprix/play.js'); if (!alive) return; const mine = show = createShow({ cv, box, panel: $('.g-race'), calm, onMode: hear, onStep: (n) => { if (alive) { lamps(n); l.step(n / 5); } }, onLost: lost }); if (import.meta.env.DEV) window.__g = { get show() { return show; }, car, go, setup, play, place, home, wipe, get mode() { return mode; }, get live() { return live; } };
+      await mine.open(first); if (!alive || show !== mine) return; live = true; still(null); lamps(0); $('.g-go').classList.remove('warm'); await l.done(() => words(at, true), cv); if (!alive || show !== mine) return; tip(); if (want) { const w = want; (async () => { for (let i = 0; i < 120 && alive && !ready(); i++) await nap(100); if (alive && want === w) w(); })(); }
       mine.rest(CARS.map((c) => c.id).filter((id) => id !== first)).catch(() => {});
     } catch (e) { console.error(e); flat(); } };
   /* the graphics card gave up. Start again with the light version once; after that, the pictures will do */
   const lost = () => { if (!alive) return; const old = show; show = null; live = false; want = null; if (mode) { mood(''); deep(false); } still(CARS[at].id); const cv = $('canvas'), next = cv.cloneNode(false); setTimeout(() => { old?.close(); cv.replaceWith(next); if (!alive) return; if (tries++) flat(); else boot(); }, 60); };
-  const flat = () => { if (!alive) return; const old = show; show = null; live = false; want = null; try { old?.close(); } catch { /* already gone */ } if (mode) { mood(''); deep(false); } still(CARS[at].id); lamps(0); box.classList.add('flat'); $('.g-tip').textContent = 'This computer can\'t draw the live race, so here are the pictures.'; };
+  const flat = () => { if (!alive) return; const old = show; show = null; live = false; want = null; try { old?.close(); } catch { /* already gone */ } if (mode) { mood(''); deep(false); } still(CARS[at].id); ld?.stop(); lamps(0); box.classList.add('flat'); $('.g-tip').textContent = 'This computer can\'t draw the live race, so here are the pictures.'; };
 
   words(at, true); mark(); boot();
-  return () => { alive = false; stop.abort(); deep(false); unplay?.(); gsap.killTweensOf([...$('.g-wipe').children]); show?.close(); show = null; };
+  return () => { alive = false; ld?.stop(); stop.abort(); deep(false); unplay?.(); gsap.killTweensOf([...$('.g-wipe').children]); show?.close(); show = null; };
 };

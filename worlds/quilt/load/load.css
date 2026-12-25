@@ -1,0 +1,12 @@
+/* The loading screen: the page's own name is a stencil, and colour rises behind it */
+.ld{position:fixed;inset:0;z-index:2;overflow:hidden;background:var(--b);color:var(--i);contain:strict;user-select:none;-webkit-user-select:none;touch-action:none}
+.ld>*{position:absolute}.ld-cover{inset:0}.ld-pool{inset:2px;background:color-mix(in srgb,var(--i) 15%,var(--b));opacity:0;transition:opacity .35s}.ld.on .ld-pool{opacity:1}
+.ld-cover{width:100%;height:100%;display:block;background:var(--b);box-shadow:0 0 0 8vmax var(--b);will-change:transform}.ld.on .ld-cover{background:none}
+.ld-rise{position:absolute;left:0;right:0;will-change:transform}.ld-rise i{position:absolute;left:0;right:0;bottom:-40px;background:var(--f)}
+.ld-wave{position:absolute;top:0;left:0;will-change:transform;animation:ld-x 2.6s linear infinite}.ld-wave.b{opacity:.42;animation-duration:3.7s;animation-direction:reverse}@keyframes ld-x{to{transform:translateX(var(--w))}}.ld-wave path{fill:var(--f);stroke:none}
+.ld-row{left:calc(var(--pad)*1.1);right:calc(var(--pad)*1.1);bottom:max(calc(var(--pad)*.9),env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;font:800 clamp(30px,3.5vw,68px)/1 var(--sans);letter-spacing:-.05em;opacity:0;transition:opacity .3s}.ld.on .ld-row{opacity:1}.ld.full .ld-row{opacity:0;transition-duration:.18s}
+.ld-n{display:flex;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.ld-n>span{display:block;height:1em;overflow:hidden;overflow:clip;text-align:right}.ld-n b{display:block;font-weight:inherit;will-change:transform}.ld-n b>i{display:block;height:1em;font-style:normal}
+.ld.gone,.ld.peek{pointer-events:none}.ld.now .ld-pool{transition:none}.ld.peek{position:absolute}.case:has(>.case-in .ld:not(.peek)) .shut{z-index:9}
+/* the picture that takes over from the name */
+.ld-gl{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}.ld-gl.on{visibility:visible}.ld.gl{background:none}.ld.gl>:is(.ld-pool,.ld-cover,.ld-row){display:none}
+@media(prefers-reduced-motion:reduce){.ld-wave{animation:none}}
