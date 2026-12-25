@@ -43,7 +43,7 @@ export const mount = (root, { calm = false, aim = null } = {}) => {
   const tip = () => $('.g-tip').classList.toggle('on', live && !told && !mode);
 
   /* a still of each class, ready before the 3D is. It covers any wait, and it is all you see on a computer that can't draw the race */
-  const src = (id) => `/race/tv-${id}${innerWidth < innerHeight ? '-tall' : ''}.webp`, still = (id) => $$('[data-still]').forEach((e) => { if (e.dataset.still === id && !e.src) e.src = src(id); e.classList.toggle('on', e.dataset.still === id); });
+  const src = (id) => `/race/tv-${id}${innerWidth < innerHeight ? '-tall' : ''}.webp?2`, still = (id) => $$('[data-still]').forEach((e) => { if (e.dataset.still === id && !e.src) e.src = src(id); e.classList.toggle('on', e.dataset.still === id); });
 
   /* the cut between two classes, the way television does it: coloured blades cross the screen and the picture behind them has changed */
   const wipe = async (mid, { word = '', col = '#e3170a', ink = '#fff' } = {}) => { if (calm) return mid(); const w = $('.g-wipe'), b = w.children, set = b[2]; w.style.setProperty('--c', col); w.style.setProperty('--k', ink); set.firstElementChild.textContent = word; w.classList.add('on'); gsap.killTweensOf([...b, set.firstElementChild]);
